@@ -29,20 +29,3 @@ Please feel free to submit a Pull Request.
 Windows x64 build: https://github.com/LaurentInSeattle/Lyt.Jigsaw/blob/main/Download/Jigsaw.zip 
 (Intel CPU 64 bit Only!) 
 
-# Build your own...
-
-- Clone this repo'
-- => Clone the "Lyt.Framework" repo' side by side. (https://github.com/LaurentInSeattle/Lyt.Framework)
-- => Clone the "Lyt.Avalonia" repo' side by side. (https://github.com/LaurentInSeattle/Lyt.Avalonia)
-- Open the solution in Visual Studio, restore nugets, then clean and build.
-
-Developed and tested with .Net 10, Visual Studio 2026 18.4 and Avalonia 12.0.0 
-Also builds with Jet Brains Rider. 
-On Mac and Linux, you should disable the post build event, as it is Windows specific.
-
-# Dependencies
-
-- .Net 10
-- Avalonia 12 (Skia)
-- Microsoft Dependency Injection and Hosting Framework
-- Microsoft Community Toolkit MVVM Framework
