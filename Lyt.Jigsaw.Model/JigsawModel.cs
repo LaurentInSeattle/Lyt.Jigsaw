@@ -70,12 +70,13 @@ public sealed partial class JigsawModel : ModelBase
     {
         try
         {
+            var jsonTypeInfo = AppJsonContext.Default.JigsawModel;
             if (!this.fileManager.Exists(this.modelFileId))
             {
-                this.fileManager.Save(this.modelFileId, JigsawModel.DefaultData);
+                this.fileManager.Save(this.modelFileId, JigsawModel.DefaultData, jsonTypeInfo);
             }
 
-            JigsawModel model = this.fileManager.Load<JigsawModel>(this.modelFileId);
+            JigsawModel model = this.fileManager.Load<JigsawModel>(this.modelFileId, jsonTypeInfo);
 
             // Copy all properties with attribute [JsonRequired]
             base.CopyJSonRequiredProperties<JigsawModel>(model);
@@ -102,11 +103,12 @@ public sealed partial class JigsawModel : ModelBase
             {
                 // load game from disk and deserialize 
                 var fileId = new FileId(Area.User, Kind.Json, file);
-                Game game = this.fileManager.Load<Game>(fileId);
+                var jsonTypeInfo = AppJsonContext.Default.Game;
+                Game game = this.fileManager.Load<Game>(fileId, jsonTypeInfo);
 
                 // load game image thumbnail 
                 var fileIdThumbnail = new FileId(Area.User, Kind.Binary, game.ThumbnailName);
-                byte[] thumbnailBytes = this.fileManager.Load<byte[]>(fileIdThumbnail);
+                byte[] thumbnailBytes = this.fileManager.LoadBinary<byte[]>(fileIdThumbnail);
                 lock (this.SavedGames)
                 {
                     this.SavedGames.Add(game.Name, game);
@@ -141,7 +143,8 @@ public sealed partial class JigsawModel : ModelBase
             //}
 #endif // DEBUG 
 
-            this.fileManager.Save(this.modelFileId, this);
+            var jsonTypeInfo = AppJsonContext.Default.JigsawModel;
+            this.fileManager.Save(this.modelFileId, this, jsonTypeInfo);
 
 #if DEBUG 
             //try

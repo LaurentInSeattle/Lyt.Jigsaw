@@ -228,8 +228,9 @@ public sealed partial class JigsawModel : ModelBase
             // Load from disk and deserialize
             string gameName = Game.GameNameFromKey(gameKey);
             var fileId = new FileId(Area.User, Kind.Json, gameName);
+            var jsonTypeInfo = AppJsonContext.Default.Game;
             var game =
-                this.fileManager.Load<Game>(fileId) ??
+                this.fileManager.Load<Game>(fileId, jsonTypeInfo) ??
                 throw new Exception("Failed to deserialize");
 
             this.Game = game;
@@ -288,7 +289,8 @@ public sealed partial class JigsawModel : ModelBase
 
                 // Serialize and save to disk
                 var fileId = new FileId(Area.User, Kind.Json, this.Game.GameName);
-                this.fileManager.Save(fileId, this.Game);
+                var jsonTypeInfo = AppJsonContext.Default.Game;
+                this.fileManager.Save(fileId, this.Game, jsonTypeInfo);
 
                 if (this.SavedGames.ContainsKey(this.Game.Name))
                 {
@@ -365,7 +367,8 @@ public sealed partial class JigsawModel : ModelBase
 
                 // Serialize and save to disk, puzzle is NOT dirty 
                 var fileId = new FileId(Area.User, Kind.JsonCompressed, this.Game.PuzzleName);
-                this.fileManager.Save(fileId, this.Game.Puzzle);
+                var jsonTypeInfo = AppJsonContext.Default.Puzzle;
+                this.fileManager.Save(fileId, this.Game.Puzzle, jsonTypeInfo);
                 this.IsPuzzleDirty = false;
             }
 
@@ -390,9 +393,9 @@ public sealed partial class JigsawModel : ModelBase
         {
             // Save to disk 
             var fileIdImage = new FileId(Area.User, Kind.Binary, this.Game.ImageName);
-            this.fileManager.Save(fileIdImage, imageBytes);
+            this.fileManager.SaveBinary(fileIdImage, imageBytes);
             var fileIdThumbnail = new FileId(Area.User, Kind.Binary, this.Game.ThumbnailName);
-            this.fileManager.Save(fileIdThumbnail, thumbnailBytes);
+            this.fileManager.SaveBinary(fileIdThumbnail, thumbnailBytes);
 
             Debug.WriteLine("Images Saved");
             return true;
@@ -415,7 +418,7 @@ public sealed partial class JigsawModel : ModelBase
         {
             // Load from disk 
             var fileIdImage = new FileId(Area.User, Kind.Binary, this.Game.ImageName);
-            byte[] imageBytes = this.fileManager.Load<byte[]>(fileIdImage);
+            byte[] imageBytes = this.fileManager.LoadBinary<byte[]>(fileIdImage);
 
             Debug.WriteLine("Image Loaded");
             return imageBytes;
@@ -435,7 +438,7 @@ public sealed partial class JigsawModel : ModelBase
             {
                 // Load from disk 
                 var fileIdImage = new FileId(Area.User, Kind.Binary, Game.ThumbnailNameFromKey(name));
-                byte[] imageBytes = this.fileManager.Load<byte[]>(fileIdImage);
+                byte[] imageBytes = this.fileManager.LoadBinary<byte[]>(fileIdImage);
 
                 Debug.WriteLine("Thumbnail Loaded");
                 this.ThumbnailCache.Add(name, imageBytes);
@@ -463,7 +466,8 @@ public sealed partial class JigsawModel : ModelBase
         {
             // load from disk and deserialize 
             var fileId = new FileId(Area.User, Kind.JsonCompressed, this.Game.PuzzleName);
-            puzzle = this.fileManager.Load<Puzzle>(fileId);
+            var jsonTypeInfo = AppJsonContext.Default.Puzzle;
+            puzzle = this.fileManager.Load<Puzzle>(fileId, jsonTypeInfo);
             puzzle.FinalizeAfterDeserialization(this.Logger);
 
             Debug.WriteLine("Puzzle Loaded");

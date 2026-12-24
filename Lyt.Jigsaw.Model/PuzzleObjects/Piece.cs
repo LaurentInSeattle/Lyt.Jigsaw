@@ -75,6 +75,7 @@ public sealed class Piece
     #endregion // Serialized Properties 
 
     // Not serialized 
+    [JsonIgnore]
     public Puzzle Puzzle { get; private set; }
 
     public Location Center =>

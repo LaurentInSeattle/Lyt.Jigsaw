@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
@@ -24,6 +24,7 @@
 
   <ItemGroup>
     <PackageReference Include="Avalonia" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Skia" Version="12.2.2" />
     <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.2" />
     <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.2" />
     <PackageReference Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.3" />
@@ -32,6 +33,44 @@
   <ItemGroup>
     <AvaloniaResource Include="Assets\**" />
     <AvaloniaResource Include="Assets\Languages\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaXaml Include="Languages\Lang_bg-BG.lang" />
+    <AvaloniaXaml Include="Languages\Lang_bn-BD.lang" />
+    <AvaloniaXaml Include="Languages\Lang_de-DE.lang" />
+    <AvaloniaXaml Include="Languages\Lang_el-GR.lang" />
+    <AvaloniaXaml Include="Languages\Lang_en-US.lang" />
+    <AvaloniaXaml Include="Languages\Lang_es-ES.lang" />
+    <AvaloniaXaml Include="Languages\Lang_fr-FR.lang" />
+    <AvaloniaXaml Include="Languages\Lang_hi-IN.lang" />
+    <AvaloniaXaml Include="Languages\Lang_hu-HU.lang" />
+    <AvaloniaXaml Include="Languages\Lang_hy-AM.lang" />
+    <AvaloniaXaml Include="Languages\Lang_it-IT.lang" />
+    <AvaloniaXaml Include="Languages\Lang_jp-JP.lang" />
+    <AvaloniaXaml Include="Languages\Lang_ko-KO.lang" />
+    <AvaloniaXaml Include="Languages\Lang_uk-UA.lang" />
+    <AvaloniaXaml Include="Languages\Lang_zh-CN.lang" />
+    <AvaloniaXaml Include="Languages\Lang_zh-TW.lang" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Languages\Lang_bg-BG.lang" />
+    <EmbeddedResource Include="Languages\Lang_bn-BD.lang" />
+    <EmbeddedResource Include="Languages\Lang_de-DE.lang" />
+    <EmbeddedResource Include="Languages\Lang_el-GR.lang" />
+    <EmbeddedResource Include="Languages\Lang_en-US.lang" />
+    <EmbeddedResource Include="Languages\Lang_es-ES.lang" />
+    <EmbeddedResource Include="Languages\Lang_fr-FR.lang" />
+    <EmbeddedResource Include="Languages\Lang_hi-IN.lang" />
+    <EmbeddedResource Include="Languages\Lang_hu-HU.lang" />
+    <EmbeddedResource Include="Languages\Lang_hy-AM.lang" />
+    <EmbeddedResource Include="Languages\Lang_it-IT.lang" />
+    <EmbeddedResource Include="Languages\Lang_jp-JP.lang" />
+    <EmbeddedResource Include="Languages\Lang_ko-KO.lang" />
+    <EmbeddedResource Include="Languages\Lang_uk-UA.lang" />
+    <EmbeddedResource Include="Languages\Lang_zh-CN.lang" />
+    <EmbeddedResource Include="Languages\Lang_zh-TW.lang" />
   </ItemGroup>
 
   <ItemGroup>
@@ -51,6 +90,10 @@
     <ProjectReference Include="..\..\Lyt.Framework\Lyt.Persistence\Lyt.Persistence.csproj" />
     <ProjectReference Include="..\..\Lyt.Framework\Lyt.Utilities\Lyt.Utilities.csproj" />
     <ProjectReference Include="..\Lyt.Jigsaw.Model\Lyt.Jigsaw.Model.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Assets\Languages\" />
   </ItemGroup>
 
 </Project>
