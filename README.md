@@ -1,4 +1,5 @@
 # Jigsaw
+
 The classic jigsaw puzzle game for .Net 11 and Avalonia. 
 All ages from 9 to 999 puzzle pieces!
 
@@ -27,5 +28,5 @@ Please feel free to submit a Pull Request.
 # Download and play...
 
 Windows x64 build: https://github.com/LaurentInSeattle/Lyt.Jigsaw/blob/main/Download/Jigsaw.zip 
-(Intel CPU 64 bit Only!) 
+( AOT Native build for Intel CPU 64 bit Only!) 
 
