@@ -1,5 +1,6 @@
 ﻿namespace Lyt.Jigsaw.Model.Infrastucture;
 
+[JsonConverter(typeof(JsonStringEnumConverter<Placement>))]
 public enum Placement
 {
     Unknown,
