@@ -1,8 +1,6 @@
 ﻿namespace Lyt.Jigsaw;
 
 using Lyt.Avalonia.Mvvm.Input;
-using Lyt.Avalonia.Mvvm.Notifying;
-using Lyt.Framework.Interfaces.Notifying;
 
 public partial class App : ApplicationBase
 {
@@ -95,6 +93,7 @@ public partial class App : ApplicationBase
 
                 // Services, all must comply to a specific interface 
                 _ = services.AddSingleton<IAnimationService, AnimationService>();
+                _ = services.AddSingleton<IFocuser, Focuser>();
                 _ = services.AddSingleton<ILocalizer, LocalizerModel>();
                 _ = services.AddSingleton<IDialogService, DialogService>();
                 _ = services.AddSingleton<IDispatch, Dispatch>();

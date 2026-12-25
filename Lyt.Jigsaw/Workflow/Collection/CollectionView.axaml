@@ -41,8 +41,8 @@
 			Grid.Column="2" Grid.Row="1"
 			>
 			<Grid.RowDefinitions>
-				<RowDefinition Height="420" />
-				<RowDefinition Height="40" />
+				<RowDefinition Height="360" />
+				<RowDefinition Height="12" />
 				<RowDefinition Height="*" />
 			</Grid.RowDefinitions>
 			<Grid
@@ -65,7 +65,6 @@
 						IsEnabled="{Binding ParametersEnabled}" 
 						> 
 						<Grid.RowDefinitions>
-							<RowDefinition Height="72" />
 							<RowDefinition Height="72" />
 							<RowDefinition Height="72" />
 							<RowDefinition Height="72" />
@@ -161,6 +160,7 @@
 							VerticalAlignment="Center"
 							Opacity="{Binding ParametersOpacity}"
 							/>
+						<!-- No Hints implemented 
 						<Slider 
 							Grid.Row="3" Grid.Column="1" 
 							Margin="4 8 4 4 "
@@ -190,8 +190,9 @@
 							VerticalAlignment="Center"
 							Opacity="{Binding ParametersOpacity}"
 							/>
+						-->
 						<Slider 
-							Grid.Row="4" Grid.Column="1" 
+							Grid.Row="3" Grid.Column="1" 
 							Margin="4 8 4 4 "
 							VerticalAlignment="Center" HorizontalAlignment="Stretch"
 							TickFrequency="1.0"
@@ -203,16 +204,16 @@
 							Value="{Binding ContrastSliderValue}"
 							/>
 						<TextBlock
-							Grid.Row="4" Grid.Column="2" 
-							Margin="4"
+							Grid.Row="3" Grid.Column="2" 
+							Margin="3"
 							Theme="{StaticResource H2}"
 							HorizontalAlignment="Left"
 							Text="{Binding ContrastString}"
 							Opacity="{Binding ParametersOpacity}"
 							/>
 						<TextBlock
-							Grid.Row="4" Grid.Column="0" 
-							Margin="4"
+							Grid.Row="3" Grid.Column="0" 
+							Margin="3"
 							Theme="{StaticResource H3}"
 							Text="{DynamicResource Collection.AddedContrast}"
 							HorizontalAlignment="Right"
@@ -225,12 +226,12 @@
 						>
 						<Grid.ColumnDefinitions>
 							<ColumnDefinition Width="*"/>
-							<ColumnDefinition Width="250"/>
-							<ColumnDefinition Width="100" />
+							<ColumnDefinition Width="220"/>
+							<ColumnDefinition Width="8" />
 						</Grid.ColumnDefinitions>
 						<TextBlock
 							Grid.Column="0"
-							Margin="4"
+							Margin="0 0 4 0"
 							Theme="{StaticResource H2}"
 							HorizontalAlignment="Right"
 							VerticalAlignment="Center"
@@ -240,11 +241,12 @@
 							Grid.Column="1" 
 							Style="{StaticResource ViewIconButton}"
 							Margin="4"
-							Height="68" Width="240"
+							Height="60" Width="210"
 							GlyphSource="puzzle_piece"
 							Text="{DynamicResource Shell.Play}"
 							Command="{Binding OnPlay}"
 							GlyphStrokeThickness="0"
+							HorizontalAlignment="Right" VerticalAlignment="Center"
 							/>
 					</Grid>
 				</StackPanel>

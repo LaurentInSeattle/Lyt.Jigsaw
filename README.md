@@ -1,5 +1,5 @@
 # Jigsaw
-The classic jigsaw puzzle game for .Net 10 and Avalonia. 
+The classic jigsaw puzzle game for .Net 11 and Avalonia. 
 All ages from 9 to 999 puzzle pieces!
 
 <p align="left"><img src="Screenshots\Screenshot 2026-03-25 120811.png"" height="500"/>

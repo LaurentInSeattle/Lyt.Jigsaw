@@ -150,8 +150,9 @@ public sealed partial class ShellViewModel
         {
             bool mainToolbarIsHidden = false;
             this.MainToolbarIsVisible = !mainToolbarIsHidden;
-            this.Profiler.MemorySnapshot(
-                newViewModel.ViewBase!.GetType().Name + ":  Activated", withGCCollect: false);
+            // Takes forever for some reason... 
+            //this.Profiler.MemorySnapshot(
+            //    newViewModel.ViewBase!.GetType().Name + ":  Activated", withGCCollect: false);
         }
 
         this.isFirstActivation = false;

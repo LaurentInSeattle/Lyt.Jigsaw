@@ -115,7 +115,9 @@ public sealed partial class JigsawModel : ModelBase
                     this.ThumbnailCache.Add(game.Name, thumbnailBytes);
                 }
 
-                Debug.WriteLine("Game and thumbnail loaded" + game.Name);
+                // Throttle so that the UI can show up 
+                Task.Delay(60);
+                Debug.WriteLine("Game and thumbnail loaded: " + game.Name);
             }
             catch (Exception ex)
             {
